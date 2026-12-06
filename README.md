@@ -1,5 +1,18 @@
 # skeleton: Golang用テンプレートプロジェクト
 
+## What is this skeleton?
+
+An answered question from #1, in brief: this is a starting template for a gRPC-first Go microservice setup where each
+service runs next to a [Dapr](https://dapr.io) sidecar. The contract layer is protobuf-only — `api/<svc>/v1/*.proto` is
+the single source of truth, `buf` generates both the Go stubs (`gen/go`) and an OpenAPIv2/grpc-gateway HTTP surface
+(`gen/openapiv2`), so every service is reachable as gRPC (port 50001, routed by the `dapr-app-id` header) and as JSON
+over HTTP/2 through the api-gateway (port 58080; `localhost.http` has ready-made requests).
+
+`backend/svc/greeter` and `backend/svc/echo` are the two example services to copy: a proto definition, a thin handler
+package, manifests (`manifests/base`, kustomize overlays for localhost/production on a kind cluster), a per-service
+Dapr sidecar, and skaffold pipelines (`skaffold dev` for the hot-reload loop, `skaffold run -p production` to deploy).
+The Japanese sections below describe the exact steps to rename the template and to add a new service.
+
 ## テンプレートを利用してプロジェクトを始める
 ### プロジェクトのパス変更
 
